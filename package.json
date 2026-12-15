@@ -1,0 +1,16 @@
+{
+   "dependencies": {
+      "verovio": "^6.4.1"
+   },
+   "devDependencies": {
+      "knip": "^6.56.0",
+      "vitepress": "^2.0.0-alpha.21"
+   },
+   "scripts": {
+      "dev": "vitepress dev docs",
+      "build": "vitepress build docs",
+      "preview": "vitepress preview docs",
+      "start": "bun run src/index.js",
+      "knip": "knip"
+   }
+}

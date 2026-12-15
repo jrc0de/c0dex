@@ -1,0 +1,4 @@
+[fmt]
+semi = false
+tabWidth = 3
+printWidth = 100
