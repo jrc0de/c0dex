@@ -71,7 +71,7 @@ defineProps(["firstName", "lastName"])
 </script>
 ```
 
-::: warning Attention
+::: tip Attention
 Les props sont en lecture seule : un composant ne doit jamais modifier une prop reçue. Les données circulent du parent vers l'enfant.
 :::
 
@@ -173,3 +173,25 @@ const emit = defineEmits({
 })
 </script>
 ```
+
+## Héritage d'attributs
+
+Lorsqu'un composant reçoit des attributs qui ne correspondent à aucune `prop` déclarée, Vue les transmet automatiquement à son élément racine (_fallthrough attributes_). Si on utilise un composant `ButtonCounter` avec un attribut `class`, celui-ci est automatiquement appliqué au bouton qui reçoit alors automatiquement la classe `primary`, sans qu'il soit nécessaire de la déclarer dans les `props`.
+
+```vue
+<!-- src/App.vue -->
+<template>
+   <ButtonCounter class="primary" />
+</template>
+```
+
+```vue
+<!-- src/components/ButtonCounter.vue -->
+<template>
+   <button>Ajouter</button>
+</template>
+```
+
+::: tip Attention
+Par défaut, les attributs sont transmis uniquement à l'élément racine du composant. Si celui-ci possède plusieurs éléments racines, Vue ne peut pas déterminer automatiquement où les appliquer.
+:::
