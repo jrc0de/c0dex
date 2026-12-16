@@ -96,3 +96,80 @@ defineProps({
 })
 </script>
 ```
+
+## Les emits
+
+Les `emits`, à l'inverse des `props`, permettent à un composant enfant de communiquer avec son parent. L'enfant déclare les événements qu'il peut émettre avec `defineEmits`. Dans le parent, on écoute cet événement avec `v-on`, comme pour un événement HTML classique. On peut alors exécuter une fonction en réaction à cet événement.
+
+```vue
+<!-- src/App.vue -->
+<template>
+   <ButtonCounter @increment-value="count++" />
+   <p>Compteur : {{ count }}</p>
+</template>
+
+<script setup>
+import { ref } from "vue"
+import ButtonCounter from "./components/ButtonCounter.vue"
+const count = ref(0)
+</script>
+```
+
+```vue
+<!-- src/components/ButtonCounter.vue -->
+<template>
+   <button @click="emit('incrementValue')">Ajouter</button>
+</template>
+
+<script setup>
+const emit = defineEmits(["incrementValue"])
+</script>
+```
+
+::: tip Astuce
+Comme pour les `props`, les noms d'évènements sont généralement déclarés en _kebab-case_ dans les templates et en _camelCase_ dans les scripts.
+:::
+
+## Emits et données
+
+Un `emit` peut également transmettre des données au parent en passant des arguments. Ces données sont ensuite récupérées comme arguments de la fonction appelée en réaction à l'événement. On peut transmettre plusieurs données en passant plusieurs arguments à `emit`.
+
+```vue
+<!-- src/App.vue -->
+<template>
+   <ButtonCounter @increment-value="(value) => (count += value)" />
+   <p>Compteur : {{ count }}</p>
+</template>
+
+<script setup>
+import { ref } from "vue"
+import ButtonCounter from "./components/ButtonCounter.vue"
+const count = ref(0)
+</script>
+```
+
+```vue
+<!-- src/components/ButtonCounter.vue -->
+<template>
+   <button @click="emit('incrementValue', 1)">Ajouter</button>
+</template>
+
+<script setup>
+const emit = defineEmits(["incrementValue"])
+</script>
+```
+
+## Valider les emits
+
+Comme pour les `props`, il est possible de valider les événements émis par un composant. Pour cela, au lieu de déclarer les événements sous forme de tableau, on utilise un objet. Chaque événement est associé à une fonction qui reçoit les données transmises par emit et retourne _true_ ou _false_ selon qu'elles sont valides ou non. Si la validation échoue, Vue affiche un avertissement dans la console en mode développement.
+
+```vue
+<!-- src/components/ButtonCounter.vue -->
+<script setup>
+const emit = defineEmits({
+   incrementValue: (value) => {
+      return typeof value === "number"
+   },
+})
+</script>
+```
