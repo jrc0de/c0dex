@@ -3,7 +3,7 @@
       "verovio": "^6.4.1"
    },
    "devDependencies": {
-      "knip": "^6.56.0",
+      "knip": "^6.56.2",
       "vitepress": "^2.0.0-alpha.21"
    },
    "scripts": {
