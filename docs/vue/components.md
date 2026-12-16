@@ -75,6 +75,10 @@ defineProps(["firstName", "lastName"])
 Les props sont en lecture seule : un composant ne doit jamais modifier une prop reçue. Les données circulent du parent vers l'enfant.
 :::
 
+::: tip Astuce
+La syntaxe `v-bind` est utilisée pour passer des valeurs de props dynamiques.
+:::
+
 ## Valider les props
 
 Au lieu d'un tableau, on peut déclarer les props sous forme d'objet pour les valider. Chaque prop reçoit alors un type (`String`, `Number`, `Boolean`, `Array`, `Object`...) ou un objet de configuration : `type` pour le type attendu, `required` pour la rendre obligatoire, `default` pour donner une valeur par défaut si le parent ne la fournit pas. En cas de non-respect, Vue affiche un avertissement dans la console de développement.

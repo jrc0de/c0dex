@@ -2,11 +2,11 @@
 layout: home
 
 hero:
-   name: "JRCode"
+   name: "JRDoc"
    text: "Documentation pour le développement web"
    image:
       src: /img/lightning.png
-      alt: JRCode logo
+      alt: JRDoc logo
 
 features:
    - title: JavaScript

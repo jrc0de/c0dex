@@ -1,12 +1,12 @@
 import { defineConfig } from "vitepress"
 
 export default defineConfig({
-   head: [["link", { rel: "icon", href: "/favicon.ico" }]],
-   title: "JRCode",
+   head: [["link", { rel: "icon", href: "/img/lightning.svg", type: "image/svg+xml" }]],
+   title: "JRDoc",
    description: "Web dev doc",
    appearance: "force-dark",
    themeConfig: {
-      logo: "/img/lightning.png",
+      logo: "/img/lightning.svg",
       socialLinks: [{ icon: "github", link: "https://github.com/jrc0de" }],
       footer: {
          copyright: "© 2026 ⚡ JRCode",
