@@ -173,7 +173,7 @@ export default defineConfig({
             {
                text: "Git",
                items: [
-                  { text: "Initialisation", link: "/git/starting" },
+                  { text: "Démarrage", link: "/git/starting" },
                   { text: "Synchronisation", link: "/git/sync" },
                   { text: "Supressions", link: "/git/delete" },
                   { text: "Branches", link: "/git/branch" },
