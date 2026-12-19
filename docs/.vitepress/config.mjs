@@ -174,6 +174,7 @@ export default defineConfig({
                text: "Git",
                items: [
                   { text: "Démarrage", link: "/git/starting" },
+                  { text: "Staging et commit", link: "/git/staging-commit" },
                   { text: "Synchronisation", link: "/git/sync" },
                   { text: "Supressions", link: "/git/delete" },
                   { text: "Branches", link: "/git/branch" },
