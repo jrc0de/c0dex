@@ -195,3 +195,42 @@ Lorsqu'un composant reçoit des attributs qui ne correspondent à aucune `prop` 
 ::: tip Attention
 Par défaut, les attributs sont transmis uniquement à l'élément racine du composant. Si celui-ci possède plusieurs éléments racines, Vue ne peut pas déterminer automatiquement où les appliquer.
 :::
+
+## Props drilling
+
+Pour un composant profondément imbriqué nous devons passer la même prop sur toute la chaîne parente. Bien que le composant `<Footer>` n'utilise pas du tout ces props, il doit malgré tout les déclarer et les transmettre uniquement afin que `<DeepChild>` puisse y accéder. C'est ce qu'on appelle le _props drilling_.
+
+![Texte alternatif](/img/vue/prop-drilling.png)
+
+## Provide et inject
+
+Nous pouvons résoudre le _props drilling_ avec `provide` et `inject`. Un composant parent peut servir de fournisseur de dépendances pour tous ses descendants. Tout composant enfant de l'arborescence, quelle que soit sa profondeur, peut injecter des dépendances fournies par des composants présent dans sa chaîne de composants parents.
+
+![Texte alternatif](/img/vue/provide-inject.png)
+
+## Provide
+
+Pour fournir des données aux descendants d'un composant, on utilise la fonction `provide()` qui accepte deux arguments. Le premier argument est la clé d'injection. La clé d'injection peut être une chaîne de caractères ou un Symbol. Elle est utilisée par les composants descendants pour chercher la valeur à injecter. Le deuxième argument est la valeur à injecter.
+
+```vue
+<script setup>
+import { ref, provide } from "vue"
+const count = ref(0)
+provide("counter", count)
+</script>
+```
+
+::: tip Astuce
+Pour que les descendants restent réactifs, il faut fournir la `ref()` elle-même (`count`), et non sa valeur (`count.value`).
+:::
+
+## Inject
+
+Pour injecter des données fournies par un composant parent, on utilise la fonction `inject()`.
+
+```vue
+<script setup>
+import { inject } from "vue"
+const count = inject("counter")
+</script>
+```
