@@ -200,13 +200,13 @@ Par défaut, les attributs sont transmis uniquement à l'élément racine du com
 
 Pour un composant profondément imbriqué nous devons passer la même prop sur toute la chaîne parente. Bien que le composant `<Footer>` n'utilise pas du tout ces props, il doit malgré tout les déclarer et les transmettre uniquement afin que `<DeepChild>` puisse y accéder. C'est ce qu'on appelle le _props drilling_.
 
-![Texte alternatif](/img/vue/prop-drilling.png)
+![Texte alternatif](/vue/prop-drilling.png)
 
 ## Provide et inject
 
 Nous pouvons résoudre le _props drilling_ avec `provide` et `inject`. Un composant parent peut servir de fournisseur de dépendances pour tous ses descendants. Tout composant enfant de l'arborescence, quelle que soit sa profondeur, peut injecter des dépendances fournies par des composants présent dans sa chaîne de composants parents.
 
-![Texte alternatif](/img/vue/provide-inject.png)
+![Texte alternatif](/vue/provide-inject.png)
 
 ## Provide
 
