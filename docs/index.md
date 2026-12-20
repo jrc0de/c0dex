@@ -2,9 +2,8 @@
 layout: home
 
 hero:
-   name: "Codex"
-   text: "Au racines du web..."
-   tagline: "Documentation et mémo pour le développeur web"
+   name: "c0dex"
+   text: "Documentation pour le développement web"
    image:
       src: /ui/codex.png
       alt: JRDoc logo

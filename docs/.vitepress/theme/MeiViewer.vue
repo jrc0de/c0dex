@@ -75,7 +75,7 @@ onBeforeUnmount(() => {
    position: relative;
    margin: 16px 0;
    border-radius: 8px;
-   background-color: #dcdce0;
+   background-color: #f1e6cc;
    overflow: hidden;
 }
 

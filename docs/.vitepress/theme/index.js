@@ -1,5 +1,6 @@
 import DefaultTheme from "vitepress/theme"
 import MeiViewer from "./MeiViewer.vue"
+import "@fontsource/eb-garamond/500-italic.css"
 import "./custom.css"
 
 export default {
