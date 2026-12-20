@@ -13,7 +13,7 @@ features:
      details: Langage de programmation dynamique pour le web et le scripting.
      link: /javascript/variables
      icon:
-        src: /techno/javascript.svg
+        src: /techno/js.svg
 
    - title: TypeScript
      details: Superset du langage JavaScript avec système de typage statique.
