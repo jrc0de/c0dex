@@ -2,10 +2,11 @@
 layout: home
 
 hero:
-   name: "JRDoc"
-   text: "Documentation pour le développement web"
+   name: "Codex"
+   text: "Au racines du web..."
+   tagline: "Documentation et mémo pour le développeur web"
    image:
-      src: /img/lightning.png
+      src: /ui/codex.png
       alt: JRDoc logo
 
 features:
@@ -13,83 +14,83 @@ features:
      details: Langage de programmation dynamique pour le web et le scripting.
      link: /javascript/variables
      icon:
-        src: /img/tech/javascript.svg
+        src: /techno/javascript.svg
 
    - title: TypeScript
      details: Superset du langage JavaScript avec système de typage statique.
      link: /typescript/primitives
      icon:
-        src: /img/tech/typescript.svg
+        src: /techno/typescript.svg
 
    - title: HTML
      details: Langage de balisage structurant le contenu des pages web.
      link: /html/fondamentaux
      icon:
-        src: /img/tech/html.svg
+        src: /techno/html.svg
 
    - title: CSS
      details: Langage de style pour la mise en forme des interfaces web.
      link: /css/introduction
      icon:
-        src: /img/tech/css.svg
+        src: /techno/css.svg
 
    - title: Vue.js
      details: Framework JavaScript pour construire des interfaces utilisateur.
      link: /vue
      icon:
-        src: /img/tech/vue.svg
+        src: /techno/vue.svg
 
    - title: SQL
      details: Langage de requêtes pour bases de données relationnelles.
      link: /sql/basic
      icon:
-        src: /img/tech/postgresql.svg
+        src: /techno/postgresql.svg
 
    - title: Markdown
      details: Langage de balisage léger pour rédiger du contenu textuel.
      link: /markdown/basic
      icon:
-        src: /img/tech/markdown.png
+        src: /techno/markdown.png
 
    - title: Bun
      details: Runtime JavaScript et gestionnaire de paquets tout-en-un.
      link: /bun
      icon:
-        src: /img/tech/bun.svg
+        src: /techno/bun.svg
 
    - title: Git
      details: Gestionnaire de versions distribué.
      link: /git/starting
      icon:
-        src: /img/tech/git.svg
+        src: /techno/git.svg
 
    - title: Zsh
      details: Shell Unix dérivé de Bash pour le terminal et les scripts.
      link: /zsh
      icon:
-        src: /img/tech/zsh.png
+        src: /techno/zsh.png
 
    - title: VSCode
      details: Logiciel d'édition de code.
      link: /vscode
      icon:
-        src: /img/tech/vscode.svg
+        src: /techno/vscode.svg
 
    - title: Photopea
      details: Éditeur d’images, pour la retouche photo et le design.
      link: /photopea
      icon:
-        src: /img/tech/photopea.png
+        src: /techno/photopea.png
 
    - title: MEI
      details: Format XML pour l'encodage de partitions musicales.
      link: /mei/introduction
      icon:
-        src: /img/tech/mei.png
+        src: /techno/mei.png
 
    - title: Homebrew
      details: Gestionnaire de paquets pour macOS.
      link: /homebrew
      icon:
-        src: /img/tech/homebrew.svg
+        src: /techno/homebrew.svg
 ---
