@@ -204,19 +204,22 @@ Pour un composant profondément imbriqué nous devons passer la même prop sur t
 
 ## Provide et inject
 
-Nous pouvons résoudre le _props drilling_ avec `provide` et `inject`. Un composant parent peut servir de fournisseur de dépendances pour tous ses descendants. Tout composant enfant de l'arborescence, quelle que soit sa profondeur, peut injecter des dépendances fournies par des composants présents dans sa chaîne de composants parents.
+Les fonctions `provide` et `inject` permettent d'éviter le _props drilling_ : un composant fournit une valeur, et tous ses descendants, quelle que soit leur profondeur, peuvent l'injecter. La fonction `provide()` reçoit deux arguments : la clé d'injection (une chaîne de caractères ou un `Symbol`) et la valeur à fournir. La fonction `inject()` reçoit la même clé et retourne la valeur fournie.
 
 ![Texte alternatif](/vue/provide-inject.png)
 
-## Provide
-
-Pour fournir des données aux descendants d'un composant, on utilise la fonction `provide()` qui accepte deux arguments. Le premier argument est la clé d'injection. La clé d'injection peut être une chaîne de caractères ou un Symbol. Elle est utilisée par les composants descendants pour chercher la valeur à injecter. Le deuxième argument est la valeur à injecter.
-
 ```vue
+<!-- Composant parent -->
 <script setup>
 import { ref, provide } from "vue"
 const count = ref(0)
 provide("counter", count)
+</script>
+
+<!-- Composant enfant -->
+<script setup>
+import { inject } from "vue"
+const count = inject("counter")
 </script>
 ```
 
@@ -224,22 +227,12 @@ provide("counter", count)
 Pour que les descendants restent réactifs, il faut fournir la `ref()` elle-même (`count`), et non sa valeur (`count.value`).
 :::
 
-## Inject
-
-Pour injecter des données fournies par un composant parent, on utilise la fonction `inject()`.
-
-```vue
-<script setup>
-import { inject } from "vue"
-const count = inject("counter")
-</script>
-```
-
 ## Remonter une action
 
 On peut aussi fournir une fonction. Un descendant, quelle que soit sa profondeur, peut alors l'appeler pour demander une modification, sans chaîne d'`emits` intermédiaires. Il est recommandé de garder la modification dans le composant fournisseur.
 
 ```vue
+<!-- Composant parent -->
 <template>
    <p>Compteur : {{ count }}</p>
    ...
@@ -256,7 +249,7 @@ provide("counter", { count, increment })
 ```
 
 ```vue
-<!-- src/components/DeepChild.vue -->
+<!-- Composant enfant -->
 <template>
    <button @click="increment(1)">Ajouter ({{ count }})</button>
 </template>
