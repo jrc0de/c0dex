@@ -204,7 +204,7 @@ Pour un composant profondément imbriqué nous devons passer la même prop sur t
 
 ## Provide et inject
 
-Nous pouvons résoudre le _props drilling_ avec `provide` et `inject`. Un composant parent peut servir de fournisseur de dépendances pour tous ses descendants. Tout composant enfant de l'arborescence, quelle que soit sa profondeur, peut injecter des dépendances fournies par des composants présent dans sa chaîne de composants parents.
+Nous pouvons résoudre le _props drilling_ avec `provide` et `inject`. Un composant parent peut servir de fournisseur de dépendances pour tous ses descendants. Tout composant enfant de l'arborescence, quelle que soit sa profondeur, peut injecter des dépendances fournies par des composants présents dans sa chaîne de composants parents.
 
 ![Texte alternatif](/vue/provide-inject.png)
 
@@ -232,5 +232,37 @@ Pour injecter des données fournies par un composant parent, on utilise la fonct
 <script setup>
 import { inject } from "vue"
 const count = inject("counter")
+</script>
+```
+
+## Remonter une action
+
+On peut aussi fournir une fonction. Un descendant, quelle que soit sa profondeur, peut alors l'appeler pour demander une modification, sans chaîne d'`emits` intermédiaires. Il est recommandé de garder la modification dans le composant fournisseur.
+
+```vue
+<template>
+   <p>Compteur : {{ count }}</p>
+   ...
+</template>
+
+<script setup>
+import { ref, provide } from "vue"
+const count = ref(0)
+function increment(value) {
+   count.value += value
+}
+provide("counter", { count, increment })
+</script>
+```
+
+```vue
+<!-- src/components/DeepChild.vue -->
+<template>
+   <button @click="increment(1)">Ajouter ({{ count }})</button>
+</template>
+
+<script setup>
+import { inject } from "vue"
+const { count, increment } = inject("counter")
 </script>
 ```
