@@ -26,7 +26,7 @@ const rawHtml = ref("<strong>Texte en gras</strong>")
 </script>
 ```
 
-::: warning Avertissement
+::: tip Avertissement
 N'utiliser `v-html` que sur du contenu de confiance pour éviter les failles XSS.
 :::
 
@@ -109,7 +109,7 @@ const fruits = ref([
 | Objet   | `(value, key, index) in object` | `key` et `index` sont facultatifs    |
 | Nombre  | `n in 5`                        | `n` est une valeur, qui commence à 1 |
 
-::: warning Avertissement
+::: tip Avertissement
 Éviter d'utiliser l'`index` comme `:key` si la liste peut être réordonnée ou modifiée : Vue ne pourrait plus suivre correctement les éléments. Préférer un identifiant propre à la donnée, comme `fruit.id`.
 :::
 

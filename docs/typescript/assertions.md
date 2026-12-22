@@ -10,7 +10,7 @@ function getLength(text: string | undefined) {
 }
 ```
 
-::: warning Avertissement
+::: tip Avertissement
 `!` ne fait aucune vérification à l'exécution. À utiliser seulement quand on est vraiment certain de la valeur, sinon préférer une vérification explicite (`if (text) { ... }`).
 :::
 
@@ -23,6 +23,6 @@ let value: unknown = "hello"
 let length = (value as string).length
 ```
 
-::: warning Avertissement
+::: tip Avertissement
 `as` ne fait aucune vérification à l'exécution. Si le type annoncé est faux, aucune erreur n'est levée à l'écriture, mais le code peut planter à l'exécution.
 :::

@@ -11,7 +11,7 @@ data = true // OK aussi
 data = { name: "Alice" } // OK aussi
 ```
 
-::: warning Avertissement
+::: tip Avertissement
 Cela annule l'intérêt même du langage : les erreurs qu'il devrait détecter à l'écriture du code ne le seront plus. À n'utiliser qu'en dernier recours.
 :::
 
@@ -31,7 +31,7 @@ if (typeof data === "string") {
 }
 ```
 
-::: warning Narrowing
+::: tip Narrowing
 Le _narrowing_ (« resserrement ») désigne le fait de réduire le type d'une variable à un type plus précis, à l'intérieur d'un bloc de code, grâce à une vérification comme `typeof` ou une comparaison directe.
 :::
 

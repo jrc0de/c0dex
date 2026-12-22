@@ -176,7 +176,7 @@ calculate(2, 3, add) // 5
 
 Ici, `calculate` est la fonction d'ordre supérieur et `add` est le callback.
 
-::: warning Attention
+::: tip Attention
 On passe la **référence** de la fonction (`add`), sans parenthèses. Écrire `add()` l'exécuterait immédiatement et passerait son résultat.
 :::
 
@@ -246,6 +246,6 @@ Une **IIFE** (_Immediately Invoked Function Expression_) est une expression de f
 )()
 ```
 
-::: warning Attention
+::: tip Attention
 Quand on n'utilise pas de point-virgule dans son code, une IIFE commençant par `(` doit être précédée d'un `;`. Sinon JavaScript peut interpréter la ligne précédente et la parenthèse comme un appel de fonction.
 :::

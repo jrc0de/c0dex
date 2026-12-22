@@ -36,6 +36,6 @@ Forcer le push après une réécriture d'historique (reset, rebase...) :
 git push --force
 ```
 
-::: warning Attention
+::: tip Attention
 Écrase l'historique distant : à utiliser avec précaution, surtout sur une branche partagée.
 :::

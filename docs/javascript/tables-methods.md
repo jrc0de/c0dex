@@ -90,7 +90,7 @@ alphabet.splice(1, 1, "x")
 alphabet // ["a", "x", "c"]
 ```
 
-::: warning
+::: tip
 Ne pas confondre `slice` (copie, ne modifie pas) et `splice` (modifie le tableau d'origine).
 :::
 

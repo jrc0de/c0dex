@@ -57,6 +57,6 @@ user = [25, "Alice"] // Error [!code error]
 user = ["Alice", 25, true] // Error [!code error]
 ```
 
-::: warning Avertissement
+::: tip Avertissement
 TypeScript n'empêche pas d'appeler `.push()` sur un tuple. C'est une limitation connue du système de types à garder en tête.
 :::
