@@ -1,12 +1,12 @@
 import { defineConfig } from "vitepress"
 
 export default defineConfig({
-   head: [["link", { rel: "icon", href: "/ui/leaf.png", type: "image/svg+xml" }]],
+   head: [["link", { rel: "icon", href: "/ui/leaf.webp", type: "image/webp" }]],
    title: "c0dex",
    description: "Documentation pour le développement web",
    appearance: "force-dark",
    themeConfig: {
-      logo: "/ui/leaf.png",
+      logo: "/ui/leaf.webp",
       socialLinks: [{ icon: "github", link: "https://github.com/jrc0de" }],
       footer: {
          copyright: "© 2026 jrc0de",
