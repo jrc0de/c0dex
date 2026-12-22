@@ -26,8 +26,8 @@
    position: absolute;
    inset: 0;
    margin: auto;
-   width: 340px;
-   height: 340px;
+   width: 220px;
+   height: 220px;
    border-radius: 50%;
    background: radial-gradient(
       circle,
@@ -43,9 +43,35 @@
 }
 
 .VPHero .image-src {
-   max-width: 400px !important;
-   max-height: 400px !important;
+   max-width: 180px !important;
+   max-height: 180px !important;
    filter: drop-shadow(0 0 20px rgba(243, 207, 132, 0.45));
+}
+
+/* Tablette */
+@media (min-width: 640px) {
+   .VPHero .image-container::before {
+      width: 280px;
+      height: 280px;
+   }
+
+   .VPHero .image-src {
+      max-width: 260px !important;
+      max-height: 260px !important;
+   }
+}
+
+/* Ordinateur */
+@media (min-width: 960px) {
+   .VPHero .image-container::before {
+      width: 340px;
+      height: 340px;
+   }
+
+   .VPHero .image-src {
+      max-width: 400px !important;
+      max-height: 400px !important;
+   }
 }
 
 .VPHero .text {
